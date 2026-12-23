@@ -22,7 +22,7 @@ curl http://127.0.0.1:8080/v1/ip-check/192.0.2.1
 {"vpn":false,"datacenter":false,"unlisted":true}
 ```
 
-`vpn` and `datacenter` are independent list matches. `unlisted` means neither list matched. It does not establish the IP's network type or prove it is not a VPN. IPv4-mapped IPv6 addresses use the IPv4 lists.
+An IP can match both lists. `unlisted: true` means it appears in neither list and could still be a VPN. IPv4-mapped IPv6 addresses use the IPv4 lists.
 
 `GET` and `HEAD` are supported. Invalid addresses return `400`, and unsupported methods return `405`. The example server binds to loopback. To expose it publicly, put it behind a TLS reverse proxy and apply your own rate limit.
 
