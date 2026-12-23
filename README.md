@@ -30,4 +30,4 @@ Import `checkIp(address, snapshot)` from `core.mjs` for library use. It returns 
 
 ## Attribution
 
-Code: MIT. [X4BNet/lists_vpn](https://github.com/X4BNet/lists_vpn#license) publishes the input lists under MIT; IP address data powered by [IPLocate.io](https://www.iplocate.io), whose [ASN database](https://github.com/iplocate/ip-address-databases) is CC BY-SA 4.0. The snapshot consolidates CIDRs into sorted intervals. Include the upstream copyright and license notices and retain the applicable database terms if you redistribute a snapshot.
+Code: MIT. IP Check downloads only [X4BNet/lists_vpn](https://github.com/X4BNet/lists_vpn#license), whose published lists are MIT. X4BNet uses [IPLocate.io](https://www.iplocate.io) as an upstream [ASN data source](https://github.com/iplocate/ip-address-databases) under CC BY-SA 4.0. The snapshot consolidates CIDRs into sorted intervals. Include the upstream copyright and license notices and retain the applicable database terms if you redistribute a snapshot.
