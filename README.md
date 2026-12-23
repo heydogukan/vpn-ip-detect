@@ -1,6 +1,12 @@
-# IP Check
+# VPN IP Detect
 
-Check an IPv4 or IPv6 address against X4BNet's VPN and datacenter lists. The lookup is dependency-free and works in Node.js, browsers, and Workers. The browser lookup can run without sending the entered IP to a server.
+Open-source IPv4 and IPv6 lookup for known VPN exit networks and datacenter IP ranges. It uses X4BNet's lists and works in Node.js, browsers, and Workers without dependencies.
+
+[Try IP Check in your browser](https://api.dogukan.xyz/ip-check) or call the free JSON endpoint:
+
+```sh
+curl https://api.dogukan.xyz/v1/ip-check/192.0.2.1
+```
 
 ## Run locally
 
