@@ -59,9 +59,18 @@ export async function buildSnapshot(destination, sourceDir) {
 }
 
 async function download(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-  if (!response.ok) throw new Error(`Upstream request failed (${response.status}): ${url}`);
-  return response.text();
+  const headers = {};
+  if (url.startsWith("https://api.github.com/") && process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const response = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
+    if (response.ok) return response.text();
+    if (attempt === 3 || (response.status !== 403 && response.status !== 429 && response.status < 500)) {
+      throw new Error(`Upstream request failed (${response.status}): ${url}`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
